@@ -17,6 +17,8 @@ Every day, the pipeline performs the following steps:
 
 Unlike many simple ETL examples, this project **preserves historical data** by appending new records on every execution instead of replacing previous data.
 
+The collected historical data is visualized through interactive Grafana dashboards, enabling daily monitoring of price trends, brand comparisons, and market analysis.
+
 ---
 
 ## 🏗️ Architecture
@@ -33,9 +35,8 @@ Unlike many simple ETL examples, this project **preserves historical data** by a
                       ▼
                  PostgreSQL
                       │
-          (Future Extension)
                       ▼
-                   Grafana
+               Grafana Dashboard
 ```
 
 ---
@@ -46,6 +47,8 @@ Unlike many simple ETL examples, this project **preserves historical data** by a
 - **Apache Airflow**
 - **PostgreSQL**
 - **Pandas**
+- **Grafana**
+- **Docker**
 - **Requests**
 - **JSON Normalization**
 - **Logging**
@@ -69,7 +72,9 @@ digikala-price-pipeline/
 │   ├── 02_airflow_dag_list.png
 │   ├── 03_airflow_graph_view.png
 │   ├── 04_airflow_task_logs.png
-│   └── 05_postgres_mobiles_table.png
+│   ├── 05_postgres_mobiles_table.png
+│   ├── 06_grafana_dashboard_overview.png
+│   └── 07_price_trend.png
 │
 ├── requirements.txt
 ├── .gitignore
@@ -137,7 +142,33 @@ Airflow is responsible for:
 
 ---
 
+## 📊 Grafana Dashboard
+
+The project includes an interactive Grafana dashboard built on top of PostgreSQL.
+
+Available visualizations include:
+
+- Daily average price trend
+- Average price by brand
+- Price distribution
+- Highest-priced products
+- Product count by brand
+- Historical price monitoring
+
+---
+
 ## 📸 Screenshots
+### Overview
+
+![Overview](screenshots/06_grafana_dashboard_overview.png)
+
+---
+
+### Price Trends
+
+![Price Trends](screenshots/07_price_trend.png)
+
+---
 
 ### Airflow DAG
 
@@ -165,16 +196,14 @@ Airflow is responsible for:
 
 ## 📈 Future Improvements
 
-Planned enhancements include:
-
-- **Grafana Dashboard**
-- **ClickHouse Integration**
-- Historical price trend analysis
-- Price change detection
-- Dockerized deployment
-- Environment variables (.env)
-- Data quality validation
-- CI/CD with GitHub Actions
+- Planned enhancements include:
+- ClickHouse Integration
+- Kafka Streaming
+- Docker Compose Deployment
+- GitHub Actions CI/CD
+- Price Alerts
+- Data Quality Checks
+- Anomaly Detection
 
 ---
 
@@ -211,6 +240,7 @@ This project demonstrates practical experience with:
 - **Apache Airflow**
 - **Python Logging**
 - **Workflow Automation**
+- **Grafana Dashboard Development**
 
 ---
 
